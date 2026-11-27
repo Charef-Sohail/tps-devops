@@ -8,7 +8,7 @@ import com.enset.state.State;
 import java.util.ArrayList;
 import java.util.List;
 
-public class NeuralNetwork implements Observable {
+public class NeuralNetwork implements Observable, Cloneable {
     private State state;
     private final List<Layer> layers = new ArrayList<>();
     private final List<Observer> observers = new ArrayList<>();
@@ -94,5 +94,48 @@ public class NeuralNetwork implements Observable {
         for (Observer observer : observers) {
             observer.update(this);
         }
+    }
+
+
+
+    @Override
+    public NeuralNetwork clone() {
+        NeuralNetwork copy = new NeuralNetwork();
+        java.util.Map<Neuron, Neuron> neuronMap = new java.util.HashMap<>();
+
+        // 1. Cloner les couches et leurs neurones
+        for (Layer layer : this.layers) {
+            Layer clonedLayer;
+            if (layer instanceof InputLayer) {
+                clonedLayer = new InputLayer();
+            } else if (layer instanceof OutputLayer) {
+                clonedLayer = new OutputLayer();
+            } else {
+                clonedLayer = new HiddenLayer();
+            }
+
+            for (Neuron original : layer.getNeurons()) {
+                Neuron clonedNeuron = new Neuron(original.getBias());
+                clonedNeuron.setActivationFunction(original.getActivationFunction());
+                clonedNeuron.setOutputValue(original.getOutputValue());
+                clonedLayer.addNeuron(clonedNeuron);
+                neuronMap.put(original, clonedNeuron);
+            }
+            copy.addLayer(clonedLayer);
+        }
+
+        // 2. Recréer les connexions avec les mêmes poids W
+        for (Layer layer : this.layers) {
+            for (Neuron original : layer.getNeurons()) {
+                for (Connection c : original.getOutputs()) {
+                    Neuron clonedSrc = neuronMap.get(c.getSource());
+                    Neuron clonedDest = neuronMap.get(c.getDestination());
+                    Connection clonedConn = new Connection(c.getWeight(), clonedSrc, clonedDest);
+                    clonedSrc.addOutputConnection(clonedConn);
+                    clonedDest.addInputConnection(clonedConn);
+                }
+            }
+        }
+        return copy;
     }
 }
