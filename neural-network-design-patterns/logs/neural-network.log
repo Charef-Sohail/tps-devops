@@ -1,0 +1,36 @@
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.setState(..) | Durée : 19 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.setState(..) | Durée : 1 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.train() | Durée : 238 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de InputLayer.process() | Durée : 0 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de Layer.process() | Durée : 1 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de LayerDecorator.process() | Durée : 13 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NormalizationLayerDecorator.process() | Durée : 35 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de LayerDecorator.process() | Durée : 41 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de DropoutLayerDecorator.process() | Durée : 48 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de Layer.process() | Durée : 0 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.predict(..) | Durée : 73 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.clone() | Durée : 2 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.setState(..) | Durée : 0 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.fit() | Durée : 4 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de InputLayer.process() | Durée : 0 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de Layer.process() | Durée : 0 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de Layer.process() | Durée : 0 ms
+Nov 27, 2026 10:41:12 AM com.enset.aspects.LoggingAspect logMethodCall
+INFO: AOP Log - Exécution de NeuralNetwork.predict(..) | Durée : 18 ms
