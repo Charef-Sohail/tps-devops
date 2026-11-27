@@ -76,7 +76,6 @@ public class NeuralNetworkBuilder {
         }
         return nn;
     }
-
     private void populateNeurons(Layer layer, int count, ActivationFunction activation) {
         for (int i = 0; i < count; i++) {
             Neuron n = new Neuron(defaultBias);

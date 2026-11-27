@@ -130,7 +130,8 @@ public class NeuralNetwork implements Observable, Cloneable {
                 for (Connection c : original.getOutputs()) {
                     Neuron clonedSrc = neuronMap.get(c.getSource());
                     Neuron clonedDest = neuronMap.get(c.getDestination());
-                    Connection clonedConn = new Connection(c.getWeight(), clonedSrc, clonedDest);
+                    Connection clonedConn = new Connection(c.getWeight(),
+                            clonedSrc, clonedDest);
                     clonedSrc.addOutputConnection(clonedConn);
                     clonedDest.addInputConnection(clonedConn);
                 }
