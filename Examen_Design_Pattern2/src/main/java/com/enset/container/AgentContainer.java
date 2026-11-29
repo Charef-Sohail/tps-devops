@@ -1,6 +1,7 @@
 package com.enset.container;
 
 import com.enset.aspects.Log;
+import com.enset.aspects.SecuredBy;
 import com.enset.display.HDMI;
 import com.enset.model.Agent;
 import com.enset.model.Transaction;
@@ -27,6 +28,7 @@ public class AgentContainer {
         return instance;
     }
 
+    @SecuredBy(roles = {"ADMIN"})
     public void addAgent(Agent agent) {
         if (agent == null || agent.getNom() == null) {
             throw new IllegalArgumentException("L'agent et son nom ne peuvent pas être nuls.");
@@ -34,6 +36,7 @@ public class AgentContainer {
         agents.put(agent.getNom(), agent);
     }
 
+    @SecuredBy(roles = {"ADMIN"})
     public Agent removeAgent(String nom) {
         return agents.remove(nom);
     }
@@ -51,6 +54,7 @@ public class AgentContainer {
     }
 
     @Log
+    @SecuredBy(roles = {"ADMIN", "USER"})
     public void displayState() {
         if (hdmi == null) {
             throw new IllegalStateException("Aucun afficheur HDMI n'est branché au conteneur.");
