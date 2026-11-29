@@ -1,5 +1,6 @@
 package com.enset.container;
 
+import com.enset.aspects.Log;
 import com.enset.display.HDMI;
 import com.enset.model.Agent;
 import com.enset.model.Transaction;
@@ -49,6 +50,7 @@ public class AgentContainer {
         this.hdmi = hdmi;
     }
 
+    @Log
     public void displayState() {
         if (hdmi == null) {
             throw new IllegalStateException("Aucun afficheur HDMI n'est branché au conteneur.");

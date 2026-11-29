@@ -1,5 +1,7 @@
 package com.enset.model;
 
+import com.enset.aspects.Cachable;
+import com.enset.aspects.Log;
 import com.enset.observer.Event;
 import com.enset.observer.Observable;
 import com.enset.observer.Observer;
@@ -52,6 +54,8 @@ public class Agent implements Observable, Observer, Cloneable {
         }
     }
 
+    @Log
+    @Cachable
     public Transaction getMaxTransaction() {
         return transactions.stream()
                 .max(Comparator.comparingDouble(Transaction::getMontant))
