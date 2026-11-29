@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class Agent implements Observable, Observer {
+public class Agent implements Observable, Observer, Cloneable {
     private final String nom;
     private final List<Transaction> transactions = new ArrayList<>();
     private final List<Observer> observers = new ArrayList<>();
@@ -81,5 +81,13 @@ public class Agent implements Observable, Observer {
     public void update(Event event) {
         System.out.print("Agent '" + nom + "' -> ");
         strategy.handleNotification(event);
+    }
+
+    @Override
+    public Agent clone() {
+        Agent copy = new Agent(this.nom + "_Clone");
+        copy.transactions.addAll(this.transactions);
+        copy.setStrategy(this.strategy);
+        return copy;
     }
 }
