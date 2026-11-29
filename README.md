@@ -21,3 +21,4 @@ Les Design Patterns du catalogue GoF sont répartis en trois catégories : créa
 | [Examen Design Patterns](Examen_Design_Pattern/README.md) | Application de plusieurs Design Patterns à un réseau de neurones : Strategy, Adapter, Composite, State, Observer et AOP. |
 | [DP Singleton, Builder et Prototype](DP_Singleton_Builder_Prototype/README.md) | Mise en œuvre des patterns Singleton, Builder et Prototype dans une application de gestion de comptes bancaires concurrente. |
 | [Neural Network Design Patterns](neural-network-design-patterns/README.md) | Construction d'un réseau de neurones combinant Builder, Decorator, Strategy, Adapter, Observer, State, Prototype et AOP. |
+| [Examen Design Patterns 2](Examen_Design_Pattern2/README.md) | Système de gestion d'agents et transactions illustrant Builder, Observer, Strategy, Singleton, Adapter, Decorator, Prototype et AOP. |
